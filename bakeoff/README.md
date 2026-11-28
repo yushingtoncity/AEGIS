@@ -61,11 +61,11 @@ which alpaca-py uses). From the live repo root:
    uv pip install -r requirements.txt -r bakeoff/requirements-bakeoff.txt
    ```
 
-2. Put `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` in this worktree's `.env`
-   (never commit it).
-3. Fill in the Claude price in `bakeoff/bakeoff.yaml` under `prices_per_mtok`,
-   and verify the Gemini 4 Neon price. The preflight refuses to run while a
-   price is blank.
+2. Give this worktree the keys without copying them: `ln -s ../aegis/.env .env`
+   links the live `.env`, which must hold `ANTHROPIC_API_KEY` and
+   `GEMINI_API_KEY`. The link is gitignored like the file; never commit it.
+3. Verify the prices in `bakeoff/bakeoff.yaml` under `prices_per_mtok`. The
+   preflight refuses to run while a price is blank.
 4. Freeze the dataset. `--db` and `--config` point at the LIVE files, so the
    risk limits and recent proposals limit are the ones the live cycle read;
    the DB is opened read only:

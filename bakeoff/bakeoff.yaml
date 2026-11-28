@@ -71,6 +71,7 @@ critic:
 # enforced without it.
 prices_per_mtok:
   gemini-4-neon: {input: 3.00, output: 15.00}
-  # Claude: fill in. The key must be the model the baseline resolves to at
-  # run time (the preflight prints it), e.g. claude-opus-5-5.
-  claude-opus-5-5: {input: null, output: null}
+  # Claude: the key must be the model the baseline resolves to at run time
+  # (the preflight prints it). claude-opus-5-5 at Anthropic's first party
+  # list price (4 / 20) as of 2026-11-28; verify before each run.
+  claude-opus-5-5: {input: 4.00, output: 20.00}

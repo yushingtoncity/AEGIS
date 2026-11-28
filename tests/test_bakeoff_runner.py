@@ -511,14 +511,14 @@ class TestProviders:
         with pytest.raises(PreflightError, match="no filled in price"):
             preflight(config, proposers, None, None, [_input(0)])
 
-    def test_the_shipped_config_validates_and_leaves_claude_prices_blank(self):
+    def test_the_shipped_config_validates_and_prices_every_model(self):
         config = load_bakeoff_config()
         assert [c.name for c in config.contestants] == ["baseline", "neon-medium", "neon-high"]
         assert {c.thinking_level for c in config.contestants[1:]} == {"medium", "high"}
         assert {c.model for c in config.contestants[1:]} == {"gemini-4-neon"}
         assert config.critic.model == "gemini-4-neon" and config.critic.thinking_level == "medium"
         assert config.price("gemini-4-neon").input == 3.0 and config.price("gemini-4-neon").output == 15.0
-        assert config.price("claude-opus-5-5") is None
+        assert config.price("claude-opus-5-5").input == 4.0 and config.price("claude-opus-5-5").output == 20.0
         assert config.spend_cap_usd == 5.0
 
     def test_results_refuse_the_production_db(self, tmp_path):
