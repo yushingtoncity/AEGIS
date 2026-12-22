@@ -1,4 +1,9 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(.env)"
+    ]
+  },
   "extraKnownMarketplaces": {
     "ecc": {
       "source": {
