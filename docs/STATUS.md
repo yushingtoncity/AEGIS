@@ -46,6 +46,8 @@ AEGIS is an agentic trading platform on an Alpaca paper account. The LLM propose
 - `config.yaml` `forecast.enabled: false`, pinned by `tests/test_forecast_store.py::TestConfig::test_the_repo_ships_forecasts_off_on_a_thirty_name_universe`. `python -m aegis.cli.forecasts run` refuses while it is false. Turning it on, and scheduling it, are the owner's actions; since 2026-11-16 nothing schedules it.
 - `config.yaml` `signals.enabled: false`, and `signals.sources.apewisdom.enabled: false` even when signals are on; pinned by `tests/test_signals.py::TestConfig::test_the_repo_ships_signals_off_with_free_sources_only`. Signals use no new key.
 - `config.yaml` `approve_web.enabled: false` (StrictBool), pinned by `tests/test_approve_web_cli.py::TestConfig::test_shipped_off_with_the_documented_values`. `approve-web serve` refuses while it is false; turning it on, Tailscale and the .env values are the owner's actions.
+- `tests/test_repo_rules.py` holds CLAUDE.md rules that had no test: the data layer's trading client stays on the paper host and no live endpoint is written down, merged migrations never change, only `aegis/store` runs SQL, and `requirements.txt` names only approved packages. A new migration or an approved dependency adds a line to that file.
+- `.github/workflows/tests.yml` runs the full suite on every pull request and on main, on Linux with Python 3.14, with no secrets and a read-only token. It blocks a merge only once the owner makes the `pytest` check required in the main ruleset.
 - `.env` is gitignored; `.env.example` lists key names with empty values.
 - Turning broker or notifications on is the owner's action only (CLAUDE.md invariant 8).
 - On the Mac runtime the owner turned both on on 2026-10-22, as an uncommitted local edit to `config.yaml`; the shipped defaults stay off. With the launchd jobs loaded, the Mac now places AUTO_EXECUTE paper equity orders and sends notifications on its own. Options and other NEEDS_APPROVAL verdicts still wait for an approval. [Reported]
@@ -95,6 +97,7 @@ AEGIS is an agentic trading platform on an Alpaca paper account. The LLM propose
 | Linux (cloud), Python 3.14.6 | `python -m pytest -q` | forecast-removal PR head (on `5c58d01`) | 6,227 | 1 | 0 | [Test] (source: Claude Code cloud session, 2026-11-16); baseline at `5c58d01` 6,226 passed, 1 skipped |
 | Linux (cloud), Python 3.14.6 | `python -m pytest -q` | approval-page origin fix PR head (on `c48112a`) | 6,235 | 1 | 0 | [Test] (source: Claude Code cloud session, 2026-11-17); baseline at `c48112a` 6,227 passed, 1 skipped |
 | Linux (cloud), Python 3.14 | `python -m pytest -q` | agent-setup PR head (on `542ed94`) | 6,235 | 1 | 0 | [Test] (source: Claude Code cloud session, 2026-12-22); same count as the previous row, no fresh baseline run |
+| Windows dev, Python 3.14.4 | `python -m pytest -q` | rule-tests PR head (on `3df3f42`) | 6,438 | 39 | 0 | [Test] (source: Claude Code session on Windows, 2026-12-22); 6,477 collected against 6,236 in the previous row, plus the 241 new tests; the extra skips are mostly the launchd runner tests, which need bash on a Mac or Linux |
 | Mac, Python 3.14.7 | `python -m pytest -q` with the Mac's local config.yaml | `6b80151` | 6,221 | 0 | 6 | [Test] (source: Claude Code session on the Mac, 2026-11-04); all 6 are shipped-default tests failing on the local flags (broker, forecast, notify, feed, signals on) |
 
 - The cloud skip is `tests/test_brain_architecture.py:1110` ("case-sensitive filesystem"), expected on Linux. [Test]
@@ -122,7 +125,8 @@ AEGIS is an agentic trading platform on an Alpaca paper account. The LLM propose
 
 Merged pull requests, newest first (`git log --merges main`). Git history is the full record.
 
-- (this PR) chore: agent setup for Opus 5.6 (generic ECC rule files removed, shorter CLAUDE.md, `.env` read deny, two model prices)
+- (this PR) test: enforce four written rules (paper client, merged migrations, store-only SQL, approved dependencies) and run the suite on GitHub
+- #38 chore: agent setup for Opus 5.6 (generic ECC rule files removed, shorter CLAUDE.md, `.env` read deny, two model prices)
 - #36 fix: the phone approval page accepts its own form again (Referrer-Policy same-origin; Origin null only with Sec-Fetch-Site same-origin)
 - #35 fix: stop running forecasts from the 15:00 cycle and drop them from the day summary
 - #34 docs: record the phone approval page going live on the Mac; user-mode Tailscale setup
