@@ -103,7 +103,9 @@ brain:
     claude-haiku-5-5: {input: 0.10, output: 0.50}   # prompts up to 100K tokens
     claude-haiku-4-5-20251001: {input: 1.00, output: 5.00}
     claude-sonnet-5-5: {input: 2.00, output: 10.00}
+    claude-sonnet-5-6: {input: 2.00, output: 10.00}   # checked 2026-12-22, launch post
     claude-opus-5-5: {input: 4.00, output: 20.00}
+    claude-opus-5-6: {input: 4.00, output: 20.00}   # checked 2026-12-22, launch post
     claude-fable-5-1: {input: 10.00, output: 50.00}
 
   # What the scan stage sees per watchlist symbol.
